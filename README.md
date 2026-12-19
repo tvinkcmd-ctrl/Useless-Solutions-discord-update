@@ -5,4 +5,4 @@
 - `UselessDiscord.exe` — клиент;
 - `SHA256SUMS.txt` — контрольная сумма для проверки файла.
 
-Последнюю версию (1.0.2) можно скачать на сайте Useless Solutions или на странице релизов. В сборку входят RNNoise, DeepFilterNet3, AEC3, Go Live и встроенный обход DPI-блокировок zapret (general (ALT)).
+Последнюю версию (1.0.3) можно скачать на сайте Useless Solutions или на странице релизов. В сборку входят RNNoise, DeepFilterNet3, AEC3, Go Live и встроенный обход DPI-блокировок zapret (general (ALT)).
