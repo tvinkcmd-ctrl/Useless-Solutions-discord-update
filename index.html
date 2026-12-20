@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Useless Discord — Useless Solutions</title>
+<meta name="description" content="Useless Discord — нативный клиент Discord на Rust от Useless Solutions. Автообновление, низкое потребление ресурсов, Windows 10/11.">
+<style>
+  :root { color-scheme: dark; --bg:#0e0b14; --card:#171221; --line:#2a2038; --text:#f4eefb; --muted:#a99bbd; --accent:#a62bd8; --accent2:#e0197a; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font:16px/1.55 "Segoe UI", system-ui, sans-serif; color:var(--text);
+         background: radial-gradient(900px 500px at 15% -10%, #3b1859 0%, transparent 60%), radial-gradient(800px 500px at 110% 10%, #5c1038 0%, transparent 55%), var(--bg); }
+  main { max-width: 880px; margin: 0 auto; padding: 64px 24px 80px; }
+  .hero { display:flex; gap:32px; align-items:center; flex-wrap:wrap; }
+  .hero img { width: 168px; height: 168px; border-radius: 36px; background: linear-gradient(135deg, #8b2fd6, #e0197a); padding: 18px; box-shadow: 0 18px 60px rgba(166,43,216,.35); }
+  h1 { font-size: 44px; line-height:1.05; margin: 0 0 10px; letter-spacing:-.5px; }
+  .sub { color: var(--muted); margin: 0 0 22px; max-width: 52ch; }
+  .cta { display:inline-flex; gap:10px; align-items:center; padding: 13px 22px; border-radius: 14px; color:#fff; text-decoration:none; font-weight:600;
+         background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 10px 30px rgba(224,25,122,.28); }
+  .meta { margin-top: 14px; color: var(--muted); font-size: 14px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 44px; }
+  .card { background: color-mix(in srgb, var(--card) 88%, transparent); border: 1px solid var(--line); border-radius: 18px; padding: 20px 20px 18px; }
+  .card h2 { font-size: 17px; margin: 0 0 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .block { margin-top: 48px; }
+  .block h2 { font-size: 26px; line-height: 1.15; margin: 0 0 14px; letter-spacing: -.3px; }
+  .notes { margin: 0; padding-left: 20px; color: var(--muted); display: grid; gap: 9px; font-size: 15px; }
+  .notes strong { color: var(--text); }
+  .compare .card h3 { font-size: 15px; margin: 0 0 8px; color: #d9a7ff; }
+  .compare .card p + p { margin-top: 8px; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 13px; }
+  code { background: #1e1730; padding: 1px 6px; border-radius: 6px; color: #d9c8ee; }
+  a { color: #d9a7ff; }
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <img src="icon.png" alt="Useless Discord">
+    <div>
+      <h1>Useless Discord</h1>
+      <p class="sub">Нативный клиент Discord на Rust от Useless Solutions. Без Electron, без браузера в фоне: быстрый старт, минимум RAM, автообновление и голос с шумоподавлением.</p>
+      <a class="cta" id="download" href="https://github.com/tvinkcmd-ctrl/Useless-Solutions-discord-update/releases/latest/download/UselessDiscord.exe">Скачать для Windows</a>
+      <div class="meta" id="version">Windows 10 / 11 x64 · exe · SHA-256 в SHA256SUMS.txt</div>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card"><h2>Автообновление exe</h2><p>Клиент сам проверяет <code>releases/latest</code>. Когда выходит новая версия, слева от значка «?» в заголовке появляется кнопка «Обновить»: она скачивает exe, сверяет SHA-256, перезапускает клиент и показывает «Что нового».</p></div>
+    <div class="card"><h2>Лёгкий и тихий</h2><p>mimalloc, SIMD-сборка под x86-64-v3, пауза отрисовки в трее и EcoQoS, когда окно свёрнуто.</p></div>
+    <div class="card"><h2>Rencord-плагины</h2><p>Встроенная система плагинов в духе Vencord: включаются в настройках и расширяют чат и интерфейс.</p></div>
+    <div class="card"><h2>Голос и эфир</h2><p>Авторежим DeepFilterNet → RNNoise, RNNoise, DeepFilterNet3, шумоподавление WebRTC с выбором уровня, AEC3, горячая смена WASAPI-устройств и демонстрация экрана Go Live.</p></div>
+    <div class="card"><h2>Встроенный zapret</h2><p>Обход DPI-блокировок Discord и YouTube по стратегии general (ALT) стартует вместе с клиентом и отключается одной кнопкой в настройках.</p></div>
+    <div class="card"><h2>Своя картинка для стекла</h2><p>Тема macOS поддерживает собственный фон с компьютера и ползунок яркости: картинка хранится локально и показывается за полупрозрачными панелями.</p></div>
+  </section>
+
+  <section class="block" id="whats-new">
+    <h2>Что нового в 1.0.5</h2>
+    <ul class="notes">
+      <li><strong>Go Live: меню Options снова открывается.</strong> Меню «⋯» у чужой трансляции и подменю в окне выбора источника теперь рисуются поверх окна выбора и не перекрываются им: открываются и закрываются при каждом нажатии, клик вне меню по-прежнему закрывает его.</li>
+      <li><strong>Zapret снова запускается и сам восстанавливается.</strong> Встроенный обход не принимает чужой winws.exe за свой, запускает собственный процесс и перезапускает его при неожиданном завершении. Если в версиях 1.0.2–1.0.4 сохранилось отключённое состояние, обход включается один раз заново.</li>
+      <li><strong>Шумоподавление больше не обрезает слова.</strong> По умолчанию — «Авто (DeepFilterNet → RNNoise)», сила 30 % и средний уровень. Гейт удерживает речь 320 мс после последнего речевого кадра и мягче закрывается между словами, а DeepFilterNet распознаёт речь уже с −14 дБ локального SNR. Старые настройки по умолчанию обновляются один раз, выбранные вручную режимы сохраняются.</li>
+      <li><strong>Своя картинка для стеклянной темы macOS.</strong> В «Настройки → Внешний вид → UI Themes» можно выбрать изображение с компьютера, менять яркость 0–100 % или убрать его. Картинка загружается локально и показывается за полупрозрачными панелями вместо рабочего стола.</li>
+      <li><strong>Экономия ресурсов на видео и меньше exe.</strong> Свёрнутые трансляции не тратят процессор на преобразование и загрузку кадров, пока окно в трее или на панели задач. Релизная сборка оптимизирована под размер, горячие кодеки и звук остаются быстрыми.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="compare">
+    <h2>Чем Useless Discord лучше</h2>
+    <p class="sub" style="margin:0 0 18px;max-width:70ch">Обычный Discord, патчи поверх него и другие самостоятельные клиенты — сравнение по делу, без ярлыков.</p>
+    <div class="compare cards">
+      <div class="card">
+        <h3>Оптимизированнее всех видов Discord</h3>
+        <p>Замер на Windows x64: <strong>~35 МБ RAM</strong> в простое, <strong>один процесс</strong>, <strong>~102 МБ</strong> на диске и <strong>0,15–0,25 с</strong> до окна. Официальный Electron-клиент — это ~300–600 МБ RAM, 6–10 процессов и 477 МБ на диске: Useless Discord легче на 88–94% по памяти и на 79% по месту.</p>
+        <p>Патчи и моды работают поверх того же Electron, другие кастомные клиенты не дают такого запаса. Внутри — нативный Rust/egui без браузерного движка, mimalloc, x86-64-v3, пауза отрисовки в трее и EcoQoS.</p>
+      </div>
+      <div class="card">
+        <h3>Легче обычного Discord</h3>
+        <p>Официальный клиент несёт Chromium и набор фоновых процессов. В Useless Discord нет ни Electron, ни встроенного браузера: ~35 МБ вместо ~300–600 МБ RAM, один процесс вместо 6–10, а обновляется только сам exe (~102 МБ), а не весь дистрибутив.</p>
+      </div>
+      <div class="card">
+        <h3>Не патч поверх Discord</h3>
+        <p>Многие кастомные решения — плагины или патчеры поверх официального Electron-клиента. Useless Discord — самостоятельное нативное приложение: официальный Discord не нужен, а Rencord-плагины в духе Vencord уже встроены.</p>
+      </div>
+      <div class="card">
+        <h3>Больше готового из коробки</h3>
+        <p>Автообновление одного exe из вашего репозитория с проверкой SHA-256, голос с RNNoise, DeepFilterNet3, AEC3 и Go Live, встроенный обход DPI-блокировок zapret (general (ALT)), Rencord-плагины и сайт с автоматической версией и историей.</p>
+      </div>
+      <div class="card">
+        <h3>Без сторонних серверов</h3>
+        <p>Наружу идут только Discord API/CDN/gateway и ваш репозиторий обновлений. Скачать можно с сайта Useless Solutions без GitHub-аккаунта.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Useless Solutions. Useless Discord распространяется под лицензией PolyForm Noncommercial 1.0.0.
+  </footer>
+</main>
+<script>
+  // Show the newest release tag and point the button straight at the exe.
+  const versionEl = document.getElementById("version");
+  fetch("https://api.github.com/repos/tvinkcmd-ctrl/Useless-Solutions-discord-update/releases/latest")
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(rel => {
+      const tag = rel.tag_name || "";
+      const asset = (rel.assets || []).find(a => a.name === "UselessDiscord.exe");
+      if (asset) document.getElementById("download").href = asset.browser_download_url;
+      if (tag) {
+        versionEl.dataset.tag = tag;
+        versionEl.textContent = "Последняя версия " + tag + " · Windows 10 / 11 x64 · exe · SHA-256 в SHA256SUMS.txt";
+      }
+    })
+    .catch(() => {});
+  // Fallback when the GitHub API is rate-limited: version comes from the changelog.
+  fetch("https://raw.githubusercontent.com/tvinkcmd-ctrl/Useless-Solutions-discord-update/main/CHANGELOG.md?v=20261220a")
+    .then(r => r.ok ? r.text() : Promise.reject())
+    .then(text => {
+      const m = text.match(/^##\s+(\S+)/m);
+      if (m && !versionEl.dataset.tag) versionEl.textContent = "Актуальная версия " + m[1] + " · Windows 10 / 11 x64 · exe · SHA-256 в SHA256SUMS.txt";
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
