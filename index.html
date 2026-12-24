@@ -48,16 +48,19 @@
   <section class="cards">
     <div class="card"><h2>Автообновление exe</h2><p>Клиент сам проверяет <code>releases/latest</code>. Когда выходит новая версия, слева от значка «?» в заголовке появляется кнопка «Обновить»: она скачивает exe, сверяет SHA-256, перезапускает клиент и показывает «Что нового».</p></div>
     <div class="card"><h2>Лёгкий и тихий</h2><p>mimalloc, SIMD-сборка под x86-64-v3, пауза отрисовки в трее и EcoQoS, когда окно свёрнуто.</p></div>
-    <div class="card"><h2>Rencord-плагины</h2><p>Встроенная система плагинов в духе Vencord: включаются в настройках и расширяют чат и интерфейс.</p></div>
+    <div class="card"><h2>Rencord-плагины</h2><p>Встроенная система плагинов в духе Vencord: полный каталог Vencord (175 плагинов), категории, поиск, массовое включение и понятные бейджи в настройках.</p></div>
     <div class="card"><h2>Голос и эфир</h2><p>Авторежим DeepFilterNet → RNNoise, RNNoise, DeepFilterNet3, шумоподавление WebRTC с выбором уровня, AEC3, горячая смена WASAPI-устройств и демонстрация экрана Go Live.</p></div>
     <div class="card"><h2>Встроенный zapret</h2><p>Обход DPI-блокировок Discord и YouTube по стратегии general (ALT) стартует вместе с клиентом и отключается одной кнопкой в настройках.</p></div>
     <div class="card"><h2>Своя картинка для стекла</h2><p>Тема macOS поддерживает собственный фон с компьютера и ползунок яркости: картинка хранится локально и показывается за полупрозрачными панелями.</p></div>
   </section>
 
   <section class="block" id="whats-new">
-    <h2>Что нового в 1.0.7</h2>
+    <h2>Что нового в 1.0.8</h2>
     <ul class="notes">
-      <li><strong>Исправлена ошибка 403 «internal network error».</strong> Из-за неё не отправлялись сообщения и не загружались новые сообщения в чатах, профили и сохранённые сообщения. Cloudflare перед Discord 24 декабря начал отклонять TLS-отпечаток Chrome 149, которым пользовался клиент; теперь используется проходящий отпечаток Chrome 131, и запросы к API снова работают.</li>
+      <li><strong>Полный каталог плагинов Vencord.</strong> Добавлены все плагины из каталога Vencord: 27 уже существовавших нативных аналогов и 141 новый пункт, плюс собственные нативные плагины MentionAliases и CopyTimestamp. Всего 175 плагинов.</li>
+      <li><strong>Удобный менеджер плагинов.</strong> В настройках появились 10 категорий с чипами и количеством плагинов, кнопки «Enable all shown» и «Disable all shown», бейджи категории и статуса. Поиск по названию, авторам, описанию и настройкам сохранён.</li>
+      <li><strong>Нативные действия.</strong> CustomCommands (`!команда` и `/команда`), NoMaskedUrlPaste (разворачивает `[url](url)`), MentionAliases (`@алиас`), CopyUserUrls, CopyEmojiMarkdown, ViewRaw, QuickMention и CopyTimestamp; ShowAllMessageButtons, NoTypingAnimation и NoSystemBadge меняют интерфейс чата и панели задач.</li>
+      <li><strong>Пометка Compat.</strong> Vencord патчит веб-интерфейс Discord, которого у нативного клиента нет. Плагины без отдельного нативного действия (132 пункта) помечены бейджем Compat: оригинальное название, описание и запоминаемый переключатель, без веб-патча.</li>
     </ul>
   </section>
 
@@ -109,7 +112,7 @@
     })
     .catch(() => {});
   // Fallback when the GitHub API is rate-limited: version comes from the changelog.
-  fetch("https://raw.githubusercontent.com/tvinkcmd-ctrl/Useless-Solutions-discord-update/main/CHANGELOG.md?v=20261224a")
+  fetch("https://raw.githubusercontent.com/tvinkcmd-ctrl/Useless-Solutions-discord-update/main/CHANGELOG.md?v=20261224b")
     .then(r => r.ok ? r.text() : Promise.reject())
     .then(text => {
       const m = text.match(/^##\s+(\S+)/m);
