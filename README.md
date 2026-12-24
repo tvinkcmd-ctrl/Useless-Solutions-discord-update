@@ -5,4 +5,4 @@
 - `UselessDiscord.exe` — клиент;
 - `SHA256SUMS.txt` — контрольная сумма для проверки файла.
 
-Последнюю версию (1.0.6) можно скачать на сайте Useless Solutions или на странице релизов. В сборку входят RNNoise, DeepFilterNet3, WebRTC-шумоподавление с выбором уровня и авторежим DeepFilterNet → RNNoise, AEC3, Go Live, своя картинка для стеклянной темы macOS и встроенный обход DPI-блокировок zapret (general (ALT)).
+Последнюю версию (1.0.7) можно скачать на сайте Useless Solutions или на странице релизов. В сборку входят RNNoise, DeepFilterNet3, WebRTC-шумоподавление с выбором уровня и авторежим DeepFilterNet → RNNoise, AEC3, Go Live, своя картинка для стеклянной темы macOS и встроенный обход DPI-блокировок zapret (general (ALT)).
